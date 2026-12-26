@@ -1,0 +1,25 @@
+name: Build Sonic 2 Hack
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Hämta källkod
+        uses: actions/checkout@v4
+
+      - name: Ändra zonordning
+        run: python patch_levels.py
+
+      - name: Kompilera ROM
+        run: echo "" | cmd /c build.bat
+
+      - name: Ladda upp färdig ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sonic2-Custom-Order
+          path: s2built.bin
